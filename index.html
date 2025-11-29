@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grading Report: G9 Conditionals (Papers 1 & 2)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Typography: Times New Roman as requested */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #F8FAFC; /* Slate 50 */
+        }
+
+        /* Chart Container Logic */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Card Effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #4F46E5, #C026D3);
+        }
+
+        /* Custom Bullet Points for NO SVG constraint */
+        .bullet-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+    </style>
+    <!-- 
+        Data Analysis for Visualization:
+        1. Total Score: 31/40 (77.5%) -> Inform -> Doughnut Chart.
+        2. Paper Comparison: Paper 1 (18/25 - 72%) vs Paper 2 (13/15 - 86%) -> Compare -> Bar Chart.
+        3. Topic Analysis: Strengths (Transformations, Basic Forms) vs Weaknesses (Mixed Cond, Conjunctions) -> Relationships -> Radar Chart.
+        4. Detailed Errors: Text Cards -> Organize.
+        Confirmed: NO SVG, NO MERMAID.
+    -->
+</head>
+<body class="text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Interactive Exam Report</h1>
+                <p class="text-sm text-slate-500">Unit 4: Conditionals (Paper 1 & 2)</p>
+            </div>
+            <div class="text-right">
+                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Graded</span>
+                <p class="text-xs text-slate-400 mt-1">29/11/2025</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-10 space-y-12">
+
+        <!-- Section 1: Executive Summary -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-fuchsia-100 rounded-bl-full opacity-50 -mr-8 -mt-8"></div>
+                
+                <h2 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Overall Performance</h2>
+                <div class="flex items-end space-x-3 mb-6">
+                    <span class="text-7xl font-bold gradient-text">31</span>
+                    <span class="text-3xl text-slate-400 mb-2">/ 40</span>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                        <div>
+                            <p class="text-sm text-slate-500 font-semibold">Proficiency</p>
+                            <p class="text-lg font-bold text-indigo-600">Very Good (B+)</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-slate-500 font-semibold">Percentage</p>
+                            <p class="text-lg font-bold text-indigo-600">77.5%</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        The student demonstrated a <strong>solid grasp</strong> of standard conditional forms (Zero through Third) and excelled in sentence transformations (Paper 2). The primary areas for growth are distinguishing between <strong>Mixed Conditional types</strong> and the logical application of negative conjunctions like <strong>"Unless"</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 text-center">Score Composition</h3>
+                <div class="chart-container">
+                    <canvas id="totalScoreChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Paper Analysis & Skill Map -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Performance Breakdown</h2>
+                <p class="text-slate-500">Comparing performance across Papers and specific grammatical skills.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Paper 1 vs Paper 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-700 mb-4 border-b pb-2">Paper 1 vs. Paper 2</h3>
+                    <div class="chart-container">
+                        <canvas id="paperComparisonChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center text-sm text-slate-600">
+                        <p>Paper 2 (Open-Ended) accuracy was significantly higher (87%), indicating strong writing skills despite some theoretical confusion in Paper 1.</p>
+                    </div>
+                </div>
+
+                <!-- Skill Radar -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-700 mb-4 border-b pb-2">Grammar Proficiency Map</h3>
+                    <div class="chart-container">
+                        <canvas id="skillRadarChart"></canvas>
+                    </div>
+                    <div class="mt-4 flex flex-wrap justify-center gap-2">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded">Strong: Transformations</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded">Strong: Definitions</span>
+                        <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded">Review: Mixed Conditionals</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Critical Error Analysis (Cards) -->
+        <section class="bg-indigo-50 rounded-3xl p-8 lg:p-12">
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Critical Analysis: Key Errors</h2>
+            <p class="text-slate-600 mb-8 max-w-3xl">
+                A detailed review of the most impactful errors found in the assessment. Understanding these logical nuances will bridge the gap to a perfect score.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Error Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-pink-500 card-hover">
+                    <div class="mb-3">
+                        <span class="text-xs font-bold bg-slate-100 text-slate-500 px-2 py-1 rounded uppercase">Q10 & Q15 (Paper 1)</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2">The "Unless" Trap</h3>
+                    </div>
+                    <div class="space-y-3 mb-4">
+                        <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                            <p class="text-xs text-red-500 font-bold uppercase">Student Logic</p>
+                            <p class="text-sm text-red-700">"Unless you don't hurry..."</p>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-100">
+                            <p class="text-xs text-emerald-500 font-bold uppercase">Correction</p>
+                            <p class="text-sm text-emerald-700">"Unless you hurry..."</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        <strong>Reasoning:</strong> "Unless" means "If not". Adding "don't" creates a double negative ("If you do not do not...").
+                    </p>
+                </div>
+
+                <!-- Error Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-fuchsia-500 card-hover">
+                    <div class="mb-3">
+                        <span class="text-xs font-bold bg-slate-100 text-slate-500 px-2 py-1 rounded uppercase">Q5 & Q9 (Paper 1)</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2">Mixed Type Confusion</h3>
+                    </div>
+                    <div class="space-y-3 mb-4">
+                        <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                            <p class="text-xs text-red-500 font-bold uppercase">Student Choice</p>
+                            <p class="text-sm text-red-700">Confused Type 1 (Past to Present) with Type 2 (Present to Past).</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        <strong>Correction:</strong>
+                        <br>Type 1: Past Action &rarr; Present Result.
+                        <br>Type 2: Present Fact &rarr; Past Result.
+                    </p>
+                </div>
+
+                <!-- Error Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500 card-hover">
+                    <div class="mb-3">
+                        <span class="text-xs font-bold bg-slate-100 text-slate-500 px-2 py-1 rounded uppercase">Q15 (Paper 2)</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2">Complex Verb Forms</h3>
+                    </div>
+                    <div class="space-y-3 mb-4">
+                        <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                            <p class="text-xs text-red-500 font-bold uppercase">Student Answer</p>
+                            <p class="text-sm text-red-700">"...would have been got the job."</p>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-100">
+                            <p class="text-xs text-emerald-500 font-bold uppercase">Correction</p>
+                            <p class="text-sm text-emerald-700">"...would have gotten the job."</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        <strong>Focus:</strong> Passive vs. Active voice in Third Conditional structures.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4: Actionable Recommendations -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-8 text-white shadow-lg">
+                <h3 class="text-2xl font-bold mb-4">Review Strategy</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="font-bold text-2xl mr-3 opacity-50">1</span>
+                        <p class="text-indigo-100"><strong class="text-white">Timeline Mapping:</strong> Draw timelines for Mixed Conditionals. Mark "Now" and "Then" clearly to select the correct verb forms.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="font-bold text-2xl mr-3 opacity-50">2</span>
+                        <p class="text-indigo-100"><strong class="text-white">"Unless" Substitution:</strong> Always mentally swap "unless" with "if... not". If the sentence implies a double negative, remove the "not".</p>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-slate-200 flex flex-col justify-center items-center text-center">
+                <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center text-3xl mb-4">
+                    <span>&#10003;</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">Next Steps</h3>
+                <p class="text-slate-600 mb-6">Complete the "Mixed Conditionals Masterclass" worksheet and practice verb conjugations for Third Conditional results.</p>
+                <button class="px-6 py-2 bg-slate-900 text-white rounded-full font-bold hover:bg-slate-700 transition-colors">Download Worksheet</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">&copy; 2025 English Department. Generated for Student ID: G9-2025.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Utilities ---
+        
+        // Wrap labels for long text (16 char limit)
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= 16) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        function processLabels(labels) {
+            return labels.map(l => wrapLabel(l));
+        }
+
+        // Font Configuration
+        const fontConfig = {
+            family: 'Times New Roman',
+            size: 14
+        };
+
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: fontConfig,
+                        usePointStyle: true,
+                        padding: 20
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)', // Slate 900
+                    titleFont: { ...fontConfig, size: 16 },
+                    bodyFont: fontConfig,
+                    padding: 12,
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) return label.join(' ');
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        // --- Chart 1: Total Score (Doughnut) ---
+        new Chart(document.getElementById('totalScoreChart'), {
+            type: 'doughnut',
+            data: {
+                labels: processLabels(['Correct', 'Incorrect']),
+                datasets: [{
+                    data: [31, 9],
+                    backgroundColor: ['#4F46E5', '#E2E8F0'], // Indigo 600, Slate 200
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                ...commonOptions,
+                cutout: '75%',
+                plugins: {
+                    ...commonOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Total Questions: 40',
+                        font: { ...fontConfig, size: 16 },
+                        color: '#64748B'
+                    }
+                }
+            }
+        });
+
+        // --- Chart 2: Paper Comparison (Bar) ---
+        new Chart(document.getElementById('paperComparisonChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Paper 1 (MCQ)', 'Paper 2 (Open-Ended)'],
+                datasets: [{
+                    label: 'Accuracy %',
+                    data: [72, 86.6],
+                    backgroundColor: ['#C026D3', '#10B981'], // Fuchsia, Emerald
+                    borderRadius: 8,
+                    barThickness: 50
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { font: fontConfig },
+                        grid: { color: '#F1F5F9' }
+                    },
+                    x: {
+                        ticks: { font: fontConfig },
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // --- Chart 3: Proficiency Radar (Radar) ---
+        new Chart(document.getElementById('skillRadarChart'), {
+            type: 'radar',
+            data: {
+                labels: processLabels(['Basic Definitions', 'Standard Transformations', 'Mixed Conditionals', 'Conjunction Logic', 'Verb Forms']),
+                datasets: [{
+                    label: 'Proficiency Score (1-10)',
+                    data: [9, 10, 5, 4, 7], // Based on grading report analysis
+                    backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                    borderColor: '#4F46E5',
+                    pointBackgroundColor: '#C026D3',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#C026D3'
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: '#E2E8F0' },
+                        grid: { color: '#E2E8F0' },
+                        pointLabels: {
+                            font: { ...fontConfig, size: 12 },
+                            color: '#475569'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 10,
+                        ticks: { display: false }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
